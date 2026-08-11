@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+
+<body>
+
+<h1>🏥 Smart Health - Admin Dashboard</h1>
+
+<a href="/logout">Logout</a>
+
+<hr>
+
+<h2>➕ Add Patient</h2>
+
+<form action="/add_patient" method="POST">
+
+    Name:
+    <input type="text" name="name" required>
+
+    <br><br>
+
+    Age:
+    <input type="number" name="age" required>
+
+    <br><br>
+
+    Problem:
+    <input type="text" name="problem" required>
+
+    <br><br>
+
+    <button type="submit">Add Patient</button>
+
+</form>
+
+<hr>
+
+<h2>👥 Patients</h2>
+
+{% if patients %}
+
+{% for p in patients %}
+
+<p>
+<b>ID:</b> {{ p.id }} |
+<b>Name:</b> {{ p.name }} |
+<b>Age:</b> {{ p.age }} |
+<b>Problem:</b> {{ p.problem }}
+</p>
+
+{% endfor %}
+
+{% else %}
+
+<p>No patients registered.</p>
+
+{% endif %}
+
+
+<hr>
+
+<h2>🎟️ Patient Queue</h2>
+
+{% if queue %}
+
+{% for p in queue %}
+
+<p>
+<b>Token:</b> {{ loop.index }} |
+<b>Patient:</b> {{ p.name }} |
+<b>Problem:</b> {{ p.problem }}
+</p>
+
+{% endfor %}
+
+{% else %}
+
+<p>Queue is empty.</p>
+
+{% endif %}
+
+
+<hr>
+
+<h2>💊 Add Medicine Reminder</h2>
+
+<form action="/add_reminder" method="POST">
+
+    Patient ID:
+    <input type="number" name="patient_id" required>
+
+    <br><br>
+
+    Medicine:
+    <input type="text" name="medicine" required>
+
+    <br><br>
+
+    Time:
+    <input type="time" name="time" required>
+
+    <br><br>
+
+    <button type="submit">Add Reminder</button>
+
+</form>
+
+
+<hr>
+
+<h2>⏰ Medicine Reminders</h2>
+
+{% if reminders %}
+
+{% for r in reminders %}
+
+<p>
+<b>Patient ID:</b> {{ r.patient_id }}<br>
+<b>Medicine:</b> {{ r.medicine }}<br>
+<b>Time:</b> {{ r.time }}
+</p>
+
+<hr>
+
+{% endfor %}
+
+{% else %}
+
+<p>No reminders created.</p>
+
+{% endif %}
+
+</body>
+</html>
