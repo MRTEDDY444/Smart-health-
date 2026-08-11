@@ -1,11 +1,87 @@
-<h2>Reminders</h2>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+</head>
 
-{% for r in reminders %}
+<body>
+
+<h1>🏥 Smart Health</h1>
+
+<h2>Welcome {{ username }}</h2>
+
+<hr>
+
+<h2>My Patient Information</h2>
+
+{% if patients %}
+
+{% for p in patients %}
+
 <p>
-Patient ID: {{r.patient_id}} |
-Medicine: {{r.medicine}} |
-Time: {{r.time}}
+<b>Patient ID:</b> {{ p.id }}<br>
+<b>Name:</b> {{ p.name }}<br>
+<b>Age:</b> {{ p.age }}<br>
+<b>Problem:</b> {{ p.problem }}
 </p>
+
+<hr>
+
 {% endfor %}
 
-<a href="/">Back</a>
+{% else %}
+
+<p>No patient information available.</p>
+
+{% endif %}
+
+
+<h2>Queue</h2>
+
+{% if queue %}
+
+{% for p in queue %}
+
+<p>
+Token {{ loop.index }} -
+{{ p.name }} -
+{{ p.problem }}
+</p>
+
+{% endfor %}
+
+{% else %}
+
+<p>No patients in queue.</p>
+
+{% endif %}
+
+
+<h2>Medicine Reminders</h2>
+
+{% if reminders %}
+
+{% for r in reminders %}
+
+<p>
+Patient ID: {{ r.patient_id }}<br>
+Medicine: {{ r.medicine }}<br>
+Time: {{ r.time }}
+</p>
+
+<hr>
+
+{% endfor %}
+
+{% else %}
+
+<p>No reminders.</p>
+
+{% endif %}
+
+<br>
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>
