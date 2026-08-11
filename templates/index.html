@@ -1,0 +1,25 @@
+<h1>Smart Health</h1>
+
+<h3>Add Patient</h3>
+<form action="/add_patient" method="post">
+Name: <input name="name"><br><br>
+Age: <input name="age"><br><br>
+Problem: <input name="problem"><br><br>
+<button type="submit">Add Patient</button>
+</form>
+
+<br>
+
+<a href="/patients">View Patients</a><br>
+<a href="/queue">View Queue</a><br>
+<a href="/reminders">View Reminders</a>
+
+<hr>
+
+<h3>Add Reminder</h3>
+<form action="/add_reminder" method="post">
+Patient ID: <input name="patient_id"><br><br>
+Medicine: <input name="medicine"><br><br>
+Time: <input name="time"><br><br>
+<button type="submit">Add Reminder</button>
+</form>

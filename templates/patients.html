@@ -1,0 +1,13 @@
+<h2>Patients</h2>
+
+{% for p in patients %}
+<p>
+ID: {{p.id}} |
+Name: {{p.name}} |
+Age: {{p.age}} |
+Problem: {{p.problem}} |
+<a href="/token/{{p.id}}">Get Token</a>
+</p>
+{% endfor %}
+
+<a href="/">Back</a>
