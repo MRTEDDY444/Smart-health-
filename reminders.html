@@ -1,0 +1,11 @@
+<h2>Reminders</h2>
+
+{% for r in reminders %}
+<p>
+Patient ID: {{r.patient_id}} |
+Medicine: {{r.medicine}} |
+Time: {{r.time}}
+</p>
+{% endfor %}
+
+<a href="/">Back</a>
